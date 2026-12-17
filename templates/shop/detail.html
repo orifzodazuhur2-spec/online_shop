@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} · Little Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a href="{% url 'list_product' %}" class="brand">
+            <span class="brand__mark" aria-hidden="true">L</span>
+            <span class="brand__name">Little Market</span>
+        </a>
+        <nav class="topbar__nav">
+            <a href="{% url 'list_product' %}" class="navlink">Shop</a>
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'create_product' %}" class="btn btn--gold btn--sm">Add product</a>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="navlink navlink--button">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="navlink">Login</a>
+                <a href="{% url 'register' %}" class="btn btn--gold btn--sm">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="panel-wrap">
+            <a href="{% url 'list_product' %}" class="backlink">← Back to the collection</a>
+            <article class="panel product-detail">
+                <div class="product-detail__image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="card__placeholder">
+                            <span>{{ product.name|slice:":1"|upper }}</span>
+                            <small>Product image</small>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="product-detail__body">
+                    <p class="eyebrow">{{ product.category.name }}</p>
+                    <h1 class="panel__title">{{ product.name }}</h1>
+                    <p class="product-detail__price">${{ product.price }}</p>
+                    <p class="product-detail__description">{{ product.description|linebreaksbr }}</p>
+                    {% if user.is_authenticated %}
+                        <div class="form-actions">
+                            <a href="{% url 'update_product' product.pk %}" class="btn btn--ghost">Edit product</a>
+                            <a href="{% url 'delete_product' product.pk %}" class="btn btn--danger">Delete product</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer"><span>Little Market</span> · Thoughtfully chosen, simply enjoyed.</footer>
+</body>
+</html>

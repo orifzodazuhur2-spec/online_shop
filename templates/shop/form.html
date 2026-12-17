@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} · Little Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a href="{% url 'list_product' %}" class="brand">
+            <span class="brand__mark" aria-hidden="true">L</span>
+            <span class="brand__name">Little Market</span>
+        </a>
+        <nav class="topbar__nav">
+            <a href="{% url 'list_product' %}" class="navlink">Shop</a>
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'create_product' %}" class="btn btn--gold btn--sm">Add product</a>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="navlink navlink--button">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="navlink">Login</a>
+                <a href="{% url 'register' %}" class="btn btn--gold btn--sm">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="panel-wrap">
+            <a href="{% url 'list_product' %}" class="backlink">← Back to the collection</a>
+            <form action="" method="post" enctype="multipart/form-data" class="panel product-form">
+                {% csrf_token %}
+                <div class="product-form__image">
+                    <label for="image" class="dropzone">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <span class="dropzone__empty">Choose a product picture</span>
+                        {% endif %}
+                    </label>
+                    <input type="file" name="image" id="image" accept="image/*" class="input">
+                </div>
+                <div class="product-form__fields">
+                    <p class="eyebrow">{% if product %}Update the collection{% else %}Add something lovely{% endif %}</p>
+                    <h1 class="panel__title">{{ title }}</h1>
+                    <label class="field">
+                        <span class="field__label">Product name</span>
+                        <input type="text" name="name" value="{{ product.name }}" class="input" required>
+                    </label>
+                    <label class="field">
+                        <span class="field__label">A few details</span>
+                        <textarea name="description" class="input textarea" required>{{ product.description }}</textarea>
+                    </label>
+                    <div class="form-grid">
+                        <label class="field">
+                            <span class="field__label">Price</span>
+                            <input type="number" name="price" value="{{ product.price }}" min="0.01" step="0.01" class="input" required>
+                        </label>
+                        <label class="field">
+                            <span class="field__label">Collection</span>
+                            <select name="category_id" class="input select" required>
+                                <option value="">Choose a collection</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.pk }}" {% if category.pk == product.category_id %}selected{% endif %}>{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <a href="{% url 'list_product' %}" class="btn btn--ghost">Cancel</a>
+                        <button type="submit" class="btn btn--gold">Save product</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer"><span>Little Market</span> · Thoughtfully chosen, simply enjoyed.</footer>
+</body>
+</html>

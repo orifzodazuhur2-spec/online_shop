@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove {{ product.name }} · Little Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a href="{% url 'list_product' %}" class="brand">
+            <span class="brand__mark" aria-hidden="true">L</span>
+            <span class="brand__name">Little Market</span>
+        </a>
+        <nav class="topbar__nav">
+            <a href="{% url 'list_product' %}" class="navlink">Shop</a>
+            {% if user.is_authenticated %}
+                <span class="username">{{ user.username }}</span>
+                <a href="{% url 'create_product' %}" class="btn btn--gold btn--sm">Add product</a>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="navlink navlink--button">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="navlink">Login</a>
+                <a href="{% url 'register' %}" class="btn btn--gold btn--sm">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="confirm-wrap">
+            <form action="" method="post" class="panel confirm">
+                {% csrf_token %}
+                <div class="confirm__image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <span>{{ product.name|slice:":1"|upper }}</span>
+                    {% endif %}
+                </div>
+                <p class="eyebrow">One last check</p>
+                <h1 class="panel__title">Remove this find?</h1>
+                <p class="confirm__text"><strong>{{ product.name }}</strong> will be removed from your collection.</p>
+                <div class="form-actions form-actions--center">
+                    <a href="{% url 'detail_product' product.pk %}" class="btn btn--ghost">Keep product</a>
+                    <button type="submit" class="btn btn--danger">Remove it</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer"><span>Little Market</span> · Thoughtfully chosen, simply enjoyed.</footer>
+</body>
+</html>

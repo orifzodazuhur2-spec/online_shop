@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login · Little Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a href="{% url 'list_product' %}" class="brand">
+            <span class="brand__mark" aria-hidden="true">L</span>
+            <span class="brand__name">Little Market</span>
+        </a>
+        <nav class="topbar__nav">
+            <a href="{% url 'list_product' %}" class="navlink">Shop</a>
+            <a href="{% url 'register' %}" class="btn btn--gold btn--sm">Join us</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section class="panel-wrap auth-wrap">
+            <form action="" method="post" class="panel auth-form">
+                {% csrf_token %}
+                <p class="eyebrow">Your collection is waiting</p>
+                <h1 class="panel__title">Welcome back</h1>
+                {% if error %}<p class="alert">{{ error }}</p>{% endif %}
+                <label class="field">
+                    <span class="field__label">Username</span>
+                    <input type="text" name="username" class="input" autocomplete="username" required>
+                </label>
+                <label class="field">
+                    <span class="field__label">Password</span>
+                    <input type="password" name="password" class="input" autocomplete="current-password" required>
+                </label>
+                <button type="submit" class="btn btn--gold">Login to your account</button>
+                <p class="auth-form__note">New to Little Market? <a href="{% url 'register' %}">Create an account</a></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer"><span>Little Market</span> · Thoughtfully chosen, simply enjoyed.</footer>
+</body>
+</html>
